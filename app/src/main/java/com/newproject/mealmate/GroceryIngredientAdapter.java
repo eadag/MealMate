@@ -111,7 +111,7 @@ public class GroceryIngredientAdapter extends RecyclerView.Adapter<GroceryIngred
 
     // Updating the adapter's data and refreshing the recycler view
     public void updateData(List<IngredientForGroceryList> newGroceryList) {
-//        this.groceryIngredient.clear();
+        this.groceryIngredient.clear();
         this.groceryIngredient.addAll(newGroceryList);
         notifyDataSetChanged();
     }

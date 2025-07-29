@@ -70,7 +70,7 @@
             android:id="@+id/ingredientAndQuantityListView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="true"
+            android:nestedScrollingEnabled="false"
             android:background="@color/secondaryblue"
             android:divider="@color/primaryblue"
             android:dividerHeight="4dp"

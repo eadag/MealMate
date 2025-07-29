@@ -151,10 +151,11 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         // Looping to get height of each item in the list and adding it to total height of list view
         for (int i = 0; i < listAdapter.getCount(); i++) {
             View listItem = listAdapter.getView(i, null, ingredientAndQuantityListView);
-            listItem.measure(
-                    View.MeasureSpec.makeMeasureSpec(ingredientAndQuantityListView.getWidth(), View.MeasureSpec.AT_MOST),
-                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-            );
+//            listItem.measure(
+//                    View.MeasureSpec.makeMeasureSpec(ingredientAndQuantityListView.getWidth(), View.MeasureSpec.AT_MOST),
+//                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+//            );
+            listItem.measure(0, 0);
             totalHeight += listItem.getMeasuredHeight();
         }
         ViewGroup.LayoutParams params = ingredientAndQuantityListView.getLayoutParams();

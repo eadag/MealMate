@@ -57,9 +57,9 @@ public class GroceryListActivity extends AppCompatActivity {
     // Method to load the grocery list from the database into the RecyclerView
     private void loadGroceryList() {
         List<IngredientForGroceryList> loadedItems = DBhelper.getGroceryList(currentLoggedInUserId);
-        groceryIngredients.clear();
-        groceryIngredients.addAll(loadedItems);
-        groceryIngredientAdapter.updateData(groceryIngredients);
+        //groceryIngredients.clear();
+        //groceryIngredients.addAll(loadedItems);
+        groceryIngredientAdapter.updateData(loadedItems);
 
         groceryIngredientAdapter.notifyDataSetChanged();
 
