@@ -97,12 +97,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_GROCERY_LIST_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 COL_USER_ID + " INTEGER NOT NULL, " +
                 COL_INGREDIENT_ID + " INTEGER NOT NULL, " +
+                COL_RECIPE_ID + " INTEGER NOT NULL, " +
                 COL_INGREDIENT_NAME + " TEXT, " +
                 COL_QUANTITY + " TEXT, " +
                 COL_CATEGORY_ID + " INTEGER NOT NULL, " +
                 COL_IS_PURCHASED + " INTEGER DEFAULT 0, " +
                 "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " + USERS_TABLE + "(" + COL_USER_ID + ") ON DELETE CASCADE," +
                 "FOREIGN KEY(" + COL_INGREDIENT_ID + ") REFERENCES " + INGREDIENTS_TABLE + "(" + COL_INGREDIENT_ID + ") ON DELETE CASCADE, " +
+                "FOREIGN KEY(" + COL_RECIPE_ID + ") REFERENCES " + RECIPES_TABLE + "(" + COL_RECIPE_ID + ") ON DELETE CASCADE, " +
                 "Foreign Key(" + COL_CATEGORY_ID + ") References " + CATEGORY_TABLE + " (" + COL_CATEGORY_ID + ") ON DELETE CASCADE)";
         db.execSQL(createGroceryListTable);
         // Calling the function to add default values into database tables
@@ -466,6 +468,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         values.put(COL_USER_ID, item.getUserId());
         values.put(COL_INGREDIENT_ID, item.getIngredientId());
+        values.put(COL_RECIPE_ID, item.getRecipeId());
         values.put(COL_INGREDIENT_NAME, item.getItemName());
         values.put(COL_QUANTITY, item.getQuantity());
         values.put(COL_CATEGORY_ID, item.getCategoryId());
@@ -487,13 +490,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 long groceryListId = cursor.getLong(cursor.getColumnIndexOrThrow(COL_GROCERY_LIST_ID));
                 long currentUserId = cursor.getLong(cursor.getColumnIndexOrThrow(COL_USER_ID));
                 long ingredientId = cursor.getLong(cursor.getColumnIndexOrThrow(COL_INGREDIENT_ID));
+                long recipeId = cursor.getLong(cursor.getColumnIndexOrThrow(COL_RECIPE_ID));
                 String itemName = cursor.getString(cursor.getColumnIndexOrThrow(COL_INGREDIENT_NAME));
                 String quantity = cursor.getString(cursor.getColumnIndexOrThrow(COL_QUANTITY));
                 long categoryId = cursor.getLong(cursor.getColumnIndexOrThrow(COL_CATEGORY_ID));
                 String categoryName = cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY_NAME));
                 int isPurchased = cursor.getInt(cursor.getColumnIndexOrThrow(COL_IS_PURCHASED));
 
-                groceryList.add(new IngredientForGroceryList(groceryListId, currentUserId, ingredientId,
+                groceryList.add(new IngredientForGroceryList(groceryListId, currentUserId, ingredientId,recipeId,
                         itemName, quantity, categoryId, categoryName, isPurchased));
             } while (cursor.moveToNext());
         }
@@ -515,6 +519,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public boolean removeIngredientFromGrocery (long groceryListId) {
         SQLiteDatabase db = this.getWritableDatabase();
         long results = db.delete(GROCERY_LIST_TABLE, COL_GROCERY_LIST_ID + " = ?", new String[]{String.valueOf(groceryListId)});
+        db.close();
+        return results != -1;
+    }
+
+    public boolean removeAllIngredientsFromGroceryByRecipeId (long recipeId,long userId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        String whereClause = COL_RECIPE_ID + " = ? AND " + COL_USER_ID + " = ?";
+        String[] whereArgs = {String.valueOf(recipeId), String.valueOf(userId)};
+        long results = db.delete(GROCERY_LIST_TABLE, whereClause, whereArgs);
         db.close();
         return results != -1;
     }

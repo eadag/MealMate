@@ -75,6 +75,8 @@ public class MealPlanRecipeAdapter extends RecyclerView.Adapter<MealPlanRecipeAd
         // Removing recipe from meal plan when Remove floating action button is clicked
         holder.btnRemoveRecipe.setOnClickListener(v -> {
             boolean removed = DBhelper.removeRecipeFromMealPlan(currentUserId, item.recipeId);
+            removed = DBhelper.removeAllIngredientsFromGroceryByRecipeId(item.recipeId,currentUserId);
+            //RecipeDetails recipeDetails = DBhelper.getRecipeDetails(item.recipeId);
             if (removed) {
                 itemList.remove(position);
                 notifyItemRemoved(position);

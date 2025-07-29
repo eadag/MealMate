@@ -7,16 +7,18 @@ public class IngredientForGroceryList implements Parcelable {
     public long groceryListId;
     public long userId;
     public long ingredientId;
+    public long recipeId;
     public String itemName;
     public String quantity;
     public long categoryId;
     public String categoryName;
     public int isPurchased;
 
-    public IngredientForGroceryList(long groceryListId, long userId, long ingredientId, String itemName, String quantity, long categoryId, String categoryName, int isPurchased) {
+    public IngredientForGroceryList(long groceryListId, long userId, long ingredientId,long recipeId, String itemName, String quantity, long categoryId, String categoryName, int isPurchased) {
         this.groceryListId = groceryListId;
         this.userId = userId;
         this.ingredientId = ingredientId;
+        this.recipeId = recipeId;
         this.itemName = itemName;
         this.quantity = quantity;
         this.categoryId = categoryId;
@@ -28,6 +30,7 @@ public class IngredientForGroceryList implements Parcelable {
         groceryListId = in.readLong();
         userId = in.readLong();
         ingredientId = in.readLong();
+        recipeId = in.readLong();
         itemName = in.readString();
         quantity = in.readString();
         categoryId = in.readLong();
@@ -57,6 +60,7 @@ public class IngredientForGroceryList implements Parcelable {
         dest.writeLong(groceryListId);
         dest.writeLong(userId);
         dest.writeLong(ingredientId);
+        dest.writeLong(recipeId);
         dest.writeString(itemName);
         dest.writeString(quantity);
         dest.writeLong(categoryId);
@@ -67,6 +71,7 @@ public class IngredientForGroceryList implements Parcelable {
     public long getGroceryListId() { return groceryListId; }
     public long getUserId() { return userId; }
     public long getIngredientId() { return ingredientId; }
+    public long getRecipeId() { return recipeId; }
     public String getItemName() { return itemName; }
     public String getQuantity() { return quantity; }
 

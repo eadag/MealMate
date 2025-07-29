@@ -45,7 +45,7 @@ public class GroceryListActivity extends AppCompatActivity {
         groceryIngredients = new ArrayList<>();
         groceryIngredientAdapter = new GroceryIngredientAdapter(this, currentLoggedInUserId, groceryIngredients, DBhelper);
         groceryListRecyclerView.setAdapter(groceryIngredientAdapter);
-
+        loadGroceryList();
 //        btnSendGrocery.setOnClickListener(v -> );
     }
     @Override

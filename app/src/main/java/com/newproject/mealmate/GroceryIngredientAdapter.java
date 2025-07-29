@@ -92,7 +92,9 @@ public class GroceryIngredientAdapter extends RecyclerView.Adapter<GroceryIngred
         });
 
         holder.btnRemoveIngredient.setOnClickListener(v -> {
+            long id= item.getGroceryListId();
             boolean removed = DBhelper.removeIngredientFromGrocery(item.getGroceryListId());
+            List<IngredientForGroceryList> loadedItems = DBhelper.getGroceryList(1);
             if (removed) {
                 groceryIngredient.remove(position);
                 notifyItemRemoved(position);

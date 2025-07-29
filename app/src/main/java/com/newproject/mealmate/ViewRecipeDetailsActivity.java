@@ -23,7 +23,9 @@ import androidx.core.view.WindowInsetsCompat;
 import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ViewRecipeDetailsActivity extends AppCompatActivity {
     // Declaring necessary variables
@@ -77,8 +79,10 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
                 btnAddToMealPlan.setOnClickListener(v -> {
                     // If statement to check if recipe already exists in meal plan and add the recipe to meal plan if it does not exist already
                     if (!isRecipeInMealPlan) {
+
                         boolean success = db.addRecipeToMealPlan(currentLoggedInUserId, selectedRecipe.recipeId);
                         if (success) {
+                            generateAndSaveGroceryList();
                             isRecipeInMealPlan = true;
                             Toast.makeText(this, "Successfully added recipe to meal plan!", Toast.LENGTH_SHORT).show();
                             setResult(RESULT_OK);
@@ -162,5 +166,40 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         params.height = totalHeight + (ingredientAndQuantityListView.getDividerHeight() * (listAdapter.getCount() - 1));
         ingredientAndQuantityListView.setLayoutParams(params);
         ingredientAndQuantityListView.requestLayout();
+    }
+
+    private void generateAndSaveGroceryList() {
+        db.clearGroceryList(currentLoggedInUserId);
+        List<RecipeItem> mealPlanRecipes = db.getMealPlanRecipes(currentLoggedInUserId);
+
+        // Use ingredient ID as key to avoid duplicates
+        Map<Long, IngredientForGroceryList> consolidatedIngredients = new HashMap<>();
+
+        for (RecipeItem recipe : mealPlanRecipes) {
+            RecipeDetails recipeDetails = db.getRecipeDetails(recipe.recipeId);
+
+            for (IngredientForRecipe ingredient : recipeDetails.ingredients) {
+                long ingredientId = ingredient.getId();
+
+                if (consolidatedIngredients.containsKey(ingredientId)) {
+                    // Update existing ingredient
+                    IngredientForGroceryList existing = consolidatedIngredients.get(ingredientId);
+                    existing.setQuantity(existing.getQuantity() + ", " + ingredient.getQuantity());
+                } else {
+                    // Add new ingredient
+                    long categoryId = db.getCategoryId(ingredientId);
+                    String categoryName = db.getCategoryName(categoryId);
+                    consolidatedIngredients.put(ingredientId,
+                            new IngredientForGroceryList(-1, currentLoggedInUserId,
+                                    ingredientId,recipe.recipeId, ingredient.getName(),
+                                    ingredient.getQuantity(), categoryId, categoryName, 0));
+                }
+            }
+        }
+
+        // Add all consolidated ingredients to database
+        for (IngredientForGroceryList item : consolidatedIngredients.values()) {
+            db.addGroceryIngredient(item);
+        }
     }
 }

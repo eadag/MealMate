@@ -53,6 +53,8 @@ public class MealPlanActivity extends AppCompatActivity {
             Intent intent = new Intent(MealPlanActivity.this, GroceryListActivity.class);
             startActivity(intent);
         });
+
+        //generateAndSaveGroceryList();
     }
     @Override
     protected void onResume() {
@@ -60,7 +62,7 @@ public class MealPlanActivity extends AppCompatActivity {
         // Displaying recipes in user's meal plan in recyclerview
         loadMealPlanRecipes();
         // Automatically generating and updating grocery list according to recipes in user's meal plan
-        generateAndSaveGroceryList();
+        //generateAndSaveGroceryList();
     }
     private void loadMealPlanRecipes() {
         List<RecipeItem> currentMealPlan = DBhelper.getMealPlanRecipes(currentLoggedInUserId);
@@ -147,7 +149,7 @@ public class MealPlanActivity extends AppCompatActivity {
                     String categoryName = DBhelper.getCategoryName(categoryId);
                     consolidatedIngredients.put(ingredientId,
                             new IngredientForGroceryList(-1, currentLoggedInUserId,
-                                    ingredientId, ingredient.getName(),
+                                    ingredientId,recipe.recipeId, ingredient.getName(),
                                     ingredient.getQuantity(), categoryId, categoryName, 0));
                 }
             }
