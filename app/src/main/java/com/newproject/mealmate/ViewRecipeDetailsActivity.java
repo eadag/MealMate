@@ -32,8 +32,7 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
     TextView tvRecipeName, recipeInstructions;
     ImageView recipeImage;
     ListView ingredientAndQuantityListView;
-    Button btnAddToMealPlan, btnEditRecipe, btnDeleteRecipe;
-
+    Button btnAddToMealPlan;
     private RecipeItem selectedRecipe; // The recipe item object passed from previous activity
     private RecipeDetails recipeDetails; // Recipe details fetched from database
     private DatabaseHelper db;
@@ -57,8 +56,6 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         recipeImage = findViewById(R.id.recipeImage);
         ingredientAndQuantityListView = findViewById(R.id.ingredientAndQuantityListView);
         btnAddToMealPlan = findViewById(R.id.btnAddToMealPlan);
-//        btnEditRecipe = findViewById(R.id.btnEditRecipe);
-//        btnDeleteRecipe = findViewById(R.id.btnDeleteRecipe);
         db = new DatabaseHelper(this);
         SharedPreferences sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE); // Getting access to SharedPreferences
         currentLoggedInUserId = sharedPref.getLong("loggedInUserId", -1); // Getting stored userId from SharedPreferences
@@ -149,16 +146,12 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         );
         ingredientAndQuantityListView.setAdapter(ingredientAndQuantityAdapter);
 
-        // Method to adjust height of ingredient and quantity list view according to the number of list item
+        // Method to adjust height of ingredient and quantity list view
         ArrayAdapter listAdapter = (ArrayAdapter) ingredientAndQuantityListView.getAdapter();
         int totalHeight = 0;
         // Looping to get height of each item in the list and adding it to total height of list view
         for (int i = 0; i < listAdapter.getCount(); i++) {
             View listItem = listAdapter.getView(i, null, ingredientAndQuantityListView);
-//            listItem.measure(
-//                    View.MeasureSpec.makeMeasureSpec(ingredientAndQuantityListView.getWidth(), View.MeasureSpec.AT_MOST),
-//                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-//            );
             listItem.measure(0, 0);
             totalHeight += listItem.getMeasuredHeight();
         }
@@ -168,11 +161,11 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         ingredientAndQuantityListView.requestLayout();
     }
 
+    // Method to automatically generate and save grocery list
     private void generateAndSaveGroceryList() {
         db.clearGroceryList(currentLoggedInUserId);
         List<RecipeItem> mealPlanRecipes = db.getMealPlanRecipes(currentLoggedInUserId);
 
-        // Use ingredient ID as key to avoid duplicates
         Map<Long, IngredientForGroceryList> consolidatedIngredients = new HashMap<>();
 
         for (RecipeItem recipe : mealPlanRecipes) {
@@ -182,11 +175,11 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
                 long ingredientId = ingredient.getId();
 
                 if (consolidatedIngredients.containsKey(ingredientId)) {
-                    // Update existing ingredient
+                    // Updating existing ingredient
                     IngredientForGroceryList existing = consolidatedIngredients.get(ingredientId);
                     existing.setQuantity(existing.getQuantity() + ", " + ingredient.getQuantity());
                 } else {
-                    // Add new ingredient
+                    // Adding new ingredient
                     long categoryId = db.getCategoryId(ingredientId);
                     String categoryName = db.getCategoryName(categoryId);
                     consolidatedIngredients.put(ingredientId,
@@ -197,7 +190,7 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
             }
         }
 
-        // Add all consolidated ingredients to database
+        // Adding all consolidated ingredients to grocery list in database
         for (IngredientForGroceryList item : consolidatedIngredients.values()) {
             db.addGroceryIngredient(item);
         }

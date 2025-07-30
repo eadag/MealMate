@@ -2,7 +2,7 @@ package com.newproject.mealmate;
 
 import androidx.annotation.NonNull;
 
-// Model class that represents a single ingredient item displayed in list view
+// Model class that represents a single ingredient item displayed in list view of view recipe details activity
 public class IngredientForRecipe {
     private long id;
     private String name;

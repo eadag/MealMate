@@ -17,18 +17,21 @@
         android:textSize="18sp"
         android:textAlignment="center"
         android:textColor="@color/primarybrown"
-        android:text="Grocery List"/>
+        android:text="Grocery List"
+        android:layout_marginBottom="10dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/groceryIngredientRecyclerView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp" >
 
         <Button
             android:id="@+id/btnSend"
@@ -36,6 +39,6 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="20dp"
             android:text="Send Grocery List"
-            android:background="@drawable/brown_rounded_button"/>
+            android:background="@drawable/brown_rounded_button" />
     </LinearLayout>
 </LinearLayout>

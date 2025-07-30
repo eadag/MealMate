@@ -1,6 +1,7 @@
 package com.newproject.mealmate;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.CheckBox;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -15,16 +17,19 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.List;
 
+// Class responsible for taking a list of ingredients from IngredientForGroceryList and displaying each ingredient as list item in recycler view of grocery list
 public class GroceryIngredientAdapter extends RecyclerView.Adapter<GroceryIngredientAdapter.ViewHolder>{
     private Context context;
     private List<IngredientForGroceryList> groceryIngredient;
     private DatabaseHelper DBhelper;
     private long currentUserId;
-    public GroceryIngredientAdapter (Context context, long currentUserId, List<IngredientForGroceryList> groceryIngredient, DatabaseHelper DBhelper) {
+    private ActivityResultLauncher<Intent> editIngredientLauncher;
+    public GroceryIngredientAdapter (Context context, long currentUserId, List<IngredientForGroceryList> groceryIngredient, DatabaseHelper DBhelper, ActivityResultLauncher<Intent> editIngredientLauncher) {
         this.currentUserId = currentUserId;
         this.context = context;
         this.groceryIngredient = groceryIngredient;
         this.DBhelper = DBhelper;
+        this.editIngredientLauncher = editIngredientLauncher;
     }
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvCategoryName;
@@ -47,18 +52,13 @@ public class GroceryIngredientAdapter extends RecyclerView.Adapter<GroceryIngred
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Inflating the grocery_list_ingredient_item.xml layout to create the view for one ingredient item
         View view = LayoutInflater.from(context).inflate(R.layout.grocery_list_ingredient_item, parent, false);
         return new ViewHolder(view);
     }
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         IngredientForGroceryList item = groceryIngredient.get(position);
-//        if (position == 0 || !item.getCategoryName().equals(groceryIngredient.get(position - 1).getCategoryName())) {
-//            holder.tvCategoryName.setVisibility(View.VISIBLE);
-//            holder.tvCategoryName.setText(item.getCategoryName());
-//        } else {
-//            holder.tvCategoryName.setVisibility(View.GONE);
-//        }
         boolean showCategory = position == 0 ||
                 !item.getCategoryName().equals(groceryIngredient.get(position-1).getCategoryName());
 
@@ -88,13 +88,24 @@ public class GroceryIngredientAdapter extends RecyclerView.Adapter<GroceryIngred
         });
 
         holder.btnEditIngredient.setOnClickListener(v -> {
+            // Starting the new activity to edit grocery ingredient
+            Intent intent = new Intent(context, EditGroceryIngredientActivity.class);
+            // Passing the ingredient to editing activity
+            intent.putExtra("ingredient_to_edit", item);
 
+            // Using the launcher to start the activity for result
+            if (editIngredientLauncher != null) {
+                editIngredientLauncher.launch(intent);
+            } else {
+                Toast.makeText(context, "Error: Edit launcher not available.", Toast.LENGTH_SHORT).show();
+            }
         });
 
+        // Removing ingredient from grocery list in database when floating action button to remove is clicked
         holder.btnRemoveIngredient.setOnClickListener(v -> {
-            long id= item.getGroceryListId();
+//            long id= item.getGroceryListId();
             boolean removed = DBhelper.removeIngredientFromGrocery(item.getGroceryListId());
-            List<IngredientForGroceryList> loadedItems = DBhelper.getGroceryList(1);
+//            List<IngredientForGroceryList> loadedItems = DBhelper.getGroceryList(1);
             if (removed) {
                 groceryIngredient.remove(position);
                 notifyItemRemoved(position);

@@ -3,6 +3,7 @@ package com.newproject.mealmate;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+// Model class that represents a single ingredient item displayed in recycler view of grocery list activity
 public class IngredientForGroceryList implements Parcelable {
     public long groceryListId;
     public long userId;

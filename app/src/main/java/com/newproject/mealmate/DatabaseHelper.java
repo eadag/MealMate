@@ -144,7 +144,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         " WHERE " + COL_USERNAME + "= ? AND " + COL_PASSWORD + "= ?",
                 new String[] {username, password});
 
-        long userId = -1; // Set userId to invalid one
+        long userId = -1;
         if (cursor.moveToFirst()) {
             userId = cursor.getLong(cursor.getColumnIndexOrThrow(COL_USER_ID));
         }
@@ -449,19 +449,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return results != -1;
     }
     // Method to add ingredient to grocery list
-//    public long addGroceryIngredient(long userId, long ingredientId, String itemName, String quantity, long categoryId, int isPurchased) {
-//        SQLiteDatabase db = this.getWritableDatabase();
-//        ContentValues values = new ContentValues();
-//        values.put(COL_USER_ID, userId);
-//        values.put(COL_INGREDIENT_ID, ingredientId);
-//        values.put(COL_INGREDIENT_NAME, itemName);
-//        values.put(COL_QUANTITY, quantity);
-//        values.put(COL_CATEGORY_ID, categoryId);
-//        values.put(COL_IS_PURCHASED, isPurchased);
-//        long result = db.insert(GROCERY_LIST_TABLE, null, values);
-//        db.close();
-//        return result;
-//    }
     public boolean addGroceryIngredient(IngredientForGroceryList item) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -522,7 +509,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
         return results != -1;
     }
-
+    // Method to remove all ingredients of a recipe when the recipe is removed from meal plan
     public boolean removeAllIngredientsFromGroceryByRecipeId (long recipeId,long userId) {
         SQLiteDatabase db = this.getWritableDatabase();
         String whereClause = COL_RECIPE_ID + " = ? AND " + COL_USER_ID + " = ?";
@@ -531,16 +518,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
         return results != -1;
     }
-    // Method to update ingredient from grocery list when user edits it
-    public boolean updateGroceryIngredient(long ingredientId, String newItemName, String newQuantity) {
-        SQLiteDatabase db = this.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put(COL_INGREDIENT_NAME, newItemName);
-        values.put(COL_QUANTITY, newQuantity);
-        long results = db.update(GROCERY_LIST_TABLE, values, COL_GROCERY_LIST_ID + " = ?", new String[]{String.valueOf(ingredientId)});
-        db.close();
-        return results != -1;
-    }
+    // Method to get category name of ingredient in grocery list
     public String getCategoryName(long categoryId) {
         SQLiteDatabase db = this.getReadableDatabase();
         String query = "SELECT " + COL_CATEGORY_NAME + " FROM " + CATEGORY_TABLE +
@@ -553,5 +531,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         cursor.close();
         return name;
+    }
+    // Method to update ingredient from grocery list when user edits it
+    public boolean updateGroceryIngredient(long ingredientId, String newItemName, String newQuantity) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_INGREDIENT_NAME, newItemName);
+        values.put(COL_QUANTITY, newQuantity);
+        long results = db.update(GROCERY_LIST_TABLE, values, COL_GROCERY_LIST_ID + " = ?", new String[]{String.valueOf(ingredientId)});
+        db.close();
+        return results != -1;
     }
 }

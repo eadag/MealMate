@@ -17,7 +17,8 @@
         android:textSize="18sp"
         android:textAlignment="center"
         android:textColor="@color/primarybrown"
-        android:text="Meal Plan"/>
+        android:text="Meal Plan"
+        android:layout_marginBottom="10dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/mealPlanRecyclerView"
@@ -28,7 +29,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
 
         <Button
             android:id="@+id/goToViewGroceryList"
@@ -36,7 +38,7 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="20dp"
             android:text="View Grocery List"
-            android:background="@drawable/brown_rounded_button"/>
+            android:background="@drawable/brown_rounded_button" />
     </LinearLayout>
 
 </LinearLayout>
