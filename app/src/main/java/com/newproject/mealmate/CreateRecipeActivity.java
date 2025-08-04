@@ -280,58 +280,6 @@ public class CreateRecipeActivity extends AppCompatActivity {
 
         addedIngredientsAdapter.notifyDataSetChanged(); // Refreshing list view for current recipe
     }
-
-    // Method to save recipe to database
-//    private void saveRecipe() {
-//        String recipeName = edtRecipeName.getText().toString().trim();
-//        String instructions = edtRecipeInstructions.getText().toString().trim();
-//
-//        if (recipeName.isEmpty()) {
-//            Toast.makeText(this, "Please enter a recipe name.", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
-//        if (instructions.isEmpty()) {
-//            Toast.makeText(this, "Please enter recipe instructions.", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
-//        if (selectedImageUri == null) {
-//            Toast.makeText(this, "Please pick a recipe image.", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
-//        if (addedIngredientsList.isEmpty()) {
-//            Toast.makeText(this, "Please add at least one ingredient.", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
-//
-//        // 1. Save the recipe itself
-//        SQLiteDatabase db = DBHelper.getWritableDatabase();
-//        long recipeId = DBHelper.addRecipe(db, currentLoggedInUserId, recipeName, instructions, selectedImageUri.toString());
-//        db.close();
-//
-//        if (recipeId == -1) {
-//            Toast.makeText(this, "Failed to save recipe.", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
-//
-//        // 2. Save the associated ingredients for this recipe
-//        SQLiteDatabase ingredientDb = DBHelper.getWritableDatabase();
-//        boolean ingredientsSaved = true;
-//        for (IngredientForRecipe ingredient : addedIngredientsList) {
-//            long result = DBHelper.addRecipeIngredients(ingredientDb, recipeId, ingredient.getId(), ingredient.getQuantity());
-//            if (result == -1) {
-//                ingredientsSaved = false;
-//                Log.e("CreateRecipe", "Failed to add recipe ingredient: " + ingredient.getName());
-//            }
-//        }
-//        ingredientDb.close();
-//
-//        if (ingredientsSaved) {
-//            Toast.makeText(this, "Recipe saved successfully!", Toast.LENGTH_SHORT).show();
-//            finish();
-//        } else {
-//            Toast.makeText(this, "Recipe saved, but some ingredients failed to link.", Toast.LENGTH_LONG).show();
-//        }
-//    }
     // Method to save recipe and its ingredients into database
     private void saveRecipe() {
         String recipeName = edtRecipeName.getText().toString().trim();
@@ -354,7 +302,6 @@ public class CreateRecipeActivity extends AppCompatActivity {
             Toast.makeText(this, "Please add at least one ingredient.", Toast.LENGTH_SHORT).show();
             return;
         }
-
         // Using saveCompleteRecipe method defined in DatabaseHelper to save both recipe and its ingredients into database
         long recipeId = DBHelper.saveCompleteRecipe(currentLoggedInUserId, recipeName, instructions, selectedImageUri.toString(), addedIngredientsList);
 

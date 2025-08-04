@@ -69,7 +69,6 @@ public class MealPlanRecipeAdapter extends RecyclerView.Adapter<MealPlanRecipeAd
             Intent intent = new Intent(context, ViewRecipeDetailsActivity.class);
             // Passing the entire recipe item object to ViewRecipeDetailsActivity
             intent.putExtra("selected_recipe", item);
-//            context.startActivity(intent);
         });
 
         // Removing recipe from meal plan when Remove floating action button is clicked

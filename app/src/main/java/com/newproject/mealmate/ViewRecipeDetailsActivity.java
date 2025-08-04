@@ -91,21 +91,6 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
                         Toast.makeText(this, "Recipe already exists in meal plan.", Toast.LENGTH_SHORT).show();
                     }
                 });
-
-                // Displaying edit and delete buttons only for user created recipe and hiding them if the recipe is provided by Meal Mate
-//                if (recipeDetails.userId == currentLoggedInUserId &&
-//                        recipeDetails.userId != DatabaseHelper.DEFAULT_USER_ID) {
-//                    btnEditRecipe.setVisibility(View.VISIBLE);
-//                    btnDeleteRecipe.setVisibility(View.VISIBLE);
-//                } else {
-//                    btnEditRecipe.setVisibility(View.GONE);
-//                    btnDeleteRecipe.setVisibility(View.GONE);
-//                }
-
-                // Starting new activity to edit recipe when edit recipe button is clicked
-//                btnEditRecipe.setOnClickListener(view -> { startActivity(new Intent(this, EditRecipeActivity.class));});
-                // Starting new activity delete recipe when delete recipe button is clicked
-//                btnDeleteRecipe.setOnClickListener(v -> {db.deleteRecipe(currentLoggedInUserId, selectedRecipe.recipeId);});
             } else {
                 Toast.makeText(this, "Recipe details not found.", Toast.LENGTH_SHORT).show();
                 finish();
@@ -160,7 +145,6 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         ingredientAndQuantityListView.setLayoutParams(params);
         ingredientAndQuantityListView.requestLayout();
     }
-
     // Method to automatically generate and save grocery list
     private void generateAndSaveGroceryList() {
         db.clearGroceryList(currentLoggedInUserId);
@@ -189,7 +173,6 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
                 }
             }
         }
-
         // Adding all consolidated ingredients to grocery list in database
         for (IngredientForGroceryList item : consolidatedIngredients.values()) {
             db.addGroceryIngredient(item);

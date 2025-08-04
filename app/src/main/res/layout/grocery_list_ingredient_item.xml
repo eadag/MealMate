@@ -17,23 +17,9 @@
         android:visibility="gone" />
 
     <LinearLayout
+        android:id="@+id/ingredientItem"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center">
-
-        <CheckBox
-            android:id="@+id/cbPurchased"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:clickable="true"
-            android:focusable="true"/>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1">
+        android:layout_height="wrap_content">
         <TextView
             android:id="@+id/tvIngredientName"
             android:layout_width="0dp"
@@ -47,22 +33,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/primarybrown"
-            android:text="Quantity"/>
-        </LinearLayout>
+            android:text="Quantity"
+            android:layout_marginRight="10dp"/>
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <ImageButton
             android:id="@+id/btnEditIngredient"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:clickable="true"
-            app:srcCompat="@drawable/baseline_edit_24"
-            android:layout_marginHorizontal="10dp"/>
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/btnRemoveIngredient"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            app:srcCompat="@drawable/baseline_remove_24" />
+            android:layout_weight="0"
+            app:srcCompat="@drawable/baseline_edit_square_24"
+            android:background="@color/primaryblue"/>
     </LinearLayout>
 </LinearLayout>

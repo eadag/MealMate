@@ -75,14 +75,4 @@ public class RecipeCardAdapter extends RecyclerView.Adapter<RecipeCardAdapter.Vi
         this.itemList.addAll(newRecipeList);
         notifyDataSetChanged();
     }
-
-//    public List<RecipeList> getSelectedItems() {
-//        List<RecipeList> selected = new ArrayList<>();
-//        for (RecipeList item : itemList) {
-//            if (item.isSelected) {
-//                selected.add(item);
-//            }
-//        }
-//        return selected;
-//    }
 }

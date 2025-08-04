@@ -58,7 +58,6 @@ public class HomeScreenActivity extends AppCompatActivity {
         // Displaying recipes fetched from database in recycler view using loadRecipeListIntoRecyclerView method
         loadRecipeListIntoRecyclerView();
     }
-
     @Override
     protected void onResume() {
         super.onResume();
@@ -66,25 +65,6 @@ public class HomeScreenActivity extends AppCompatActivity {
         currentLoggedInUserId = sharedPref.getLong("loggedInUserId", -1);
         loadRecipeListIntoRecyclerView();
     }
-//    private void loadDataFromDatabase() {
-//        RecipeList.clear();
-//        SQLiteDatabase db = dbHelper.getReadableDatabase();
-//        Cursor parentCursor = db.rawQuery("SELECT * FROM recipesTB", null);
-//
-//        while (parentCursor.moveToNext()) {
-//            long recipeId = parentCursor.getLong(parentCursor.getColumnIndexOrThrow("COL_RECIPE_ID"));
-//            long userId = parentCursor.getLong(parentCursor.getColumnIndexOrThrow("COL_USER_ID"));
-//            String name = parentCursor.getString(parentCursor.getColumnIndexOrThrow("COL_RECIPE_NAME"));
-//            String imagePath = parentCursor.getString(parentCursor.getColumnIndexOrThrow("COL_RECIPE_IMAGE_PATH"));
-//
-//            Log.d("RecipeList", "Loaded: " + name + " -> " + imagePath);
-//
-//            Uri imageUri = (imagePath != null && !imagePath.isEmpty()) ? Uri.parse(imagePath) : null;
-//
-//            RecipeList.add(new RecipeList(recipeId, userId, name, imageUri));
-//        }
-//        parentCursor.close();
-//    }
     private void loadRecipeListIntoRecyclerView() {
         // Fetching all default recipes and recipes created by current user from the database using getAllRecipes method defined in DatabaseHelper
         List<RecipeItem> allRecipes = dbHelper.getAllRecipes(currentLoggedInUserId);
