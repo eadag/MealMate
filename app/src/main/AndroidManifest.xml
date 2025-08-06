@@ -12,9 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MealMate">
         <activity
-            android:name=".SendSmsActivity"
-            android:exported="false" />
-        <activity
             android:name=".EditGroceryIngredientActivity"
             android:exported="false" />
         <activity

@@ -41,11 +41,11 @@ public class EditGroceryIngredientActivity extends AppCompatActivity {
                 edtIngredientName.setText(ingredientToEdit.getItemName());
                 edtIngredientQuantity.setText(ingredientToEdit.getQuantity());
             } else {
-                Toast.makeText(this, "Error: Ingredient data not found.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Ingredient data not found.", Toast.LENGTH_SHORT).show();
                 finish();
             }
         } else {
-            Toast.makeText(this, "Error: No ingredient data passed for editing.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No ingredient data passed for editing.", Toast.LENGTH_SHORT).show();
             finish();
         }
 

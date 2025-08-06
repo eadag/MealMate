@@ -54,7 +54,6 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
     // Declaring variables for shake detection
     private SensorManager sensorManager;
     private Sensor acceleroSensor;
-//    private static final float SHAKE_THRESHOLD_GRAVITY = 2.7f;
     private static final float SHAKE_THRESHOLD = 15f;
     private static final int SHAKE_TIME_INTERVAL = 500;
     private long lastUpdate = 0;
@@ -91,16 +90,9 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
         sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
         if (sensorManager != null) {
             acceleroSensor = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-//            if (acceleroSensor != null) {
-//                sensorManager.registerListener(this, acceleroSensor, SensorManager.SENSOR_DELAY_NORMAL);
-//            }
         } else {
             Toast.makeText(this,"Sensor service not detected.", Toast.LENGTH_SHORT).show();
         }
-//        // Initializing the sensor manager
-//        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-//        // Getting the accelerometer sensor from sensor manager
-//        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
         // Delegating grocery list as SMS using sendGroceryListSMS when send grocery button is clicked
         btnSendGrocery.setOnClickListener(v -> {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
@@ -118,15 +110,7 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
         if (acceleroSensor != null) {
             sensorManager.registerListener(this, acceleroSensor, SensorManager.SENSOR_DELAY_NORMAL);
         }
-//        sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_NORMAL);
     }
-//    @Override
-//    protected void onPause() {
-//        super.onPause();
-////        if (accelerometer != null) {
-////            sensorManager.unregisterListener(this);
-////        }
-//    }
     private void setUpRecyclerView() {
         groceryListRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         groceryIngredientAdapter = new GroceryIngredientAdapter(this, new ArrayList<>());
@@ -138,10 +122,6 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
             private final Drawable icnCheck = ContextCompat.getDrawable(GroceryListActivity.this, R.drawable.outline_check_circle_24);
             private final ColorDrawable bgDelete = new ColorDrawable(Color.parseColor("#FF0000"));
             private final Drawable icnDelete = ContextCompat.getDrawable(GroceryListActivity.this, R.drawable.outline_delete_24);
-//            private int checkIcnIntrinsicWidth = icnCheck.getIntrinsicWidth();
-//            private int checkIcnIntrinsicHeight = icnCheck.getIntrinsicHeight();
-//            private int deleteIcnIntrinsicWidth = icnDelete.getIntrinsicWidth();
-//            private int deleteIcnIntrinsicHeight = icnDelete.getIntrinsicHeight();
             @Override
             public int getSwipeDirs(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
                 // Allowing swiping only for ingredient items
@@ -176,17 +156,11 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
                 // Drawing swipe backgrounds for ingredient items
                 if (viewHolder.getItemViewType() == GroceryIngredientAdapter.INGREDIENT_ITEM) {
                     View itemView = viewHolder.itemView;
-//                    int itemHeight = itemView.getHeight();
                     int iconMargin = (itemView.getHeight() - (icnCheck != null ? icnCheck.getIntrinsicHeight() : 0)) / 2;
 
                     if (dX > 0) {
                         bgPurchased.setBounds(itemView.getLeft(), itemView.getTop(), itemView.getLeft() + ((int) dX), itemView.getBottom());
                         bgPurchased.draw(c);
-//                        int icnCheckTop = itemView.getTop() + (itemHeight - checkIcnIntrinsicHeight) / 2;
-//                        int icnCheckMargin = (itemHeight - checkIcnIntrinsicHeight) / 2;
-//                        int icnCheckLeft = itemView.getRight() - icnCheckMargin - checkIcnIntrinsicWidth;
-//                        int icnCheckRight = itemView.getRight() - icnCheckMargin;
-//                        int icnCheckBottom = icnCheckTop + checkIcnIntrinsicHeight;
 
                         int iconLeft = itemView.getLeft() + iconMargin;
                         int iconRight = itemView.getLeft() + iconMargin + icnCheck.getIntrinsicWidth();
@@ -197,11 +171,6 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
                     } else if (dX < 0) {
                         bgDelete.setBounds(itemView.getRight() + ((int) dX), itemView.getTop(), itemView.getRight(), itemView.getBottom());
                         bgDelete.draw(c);
-//                        int icnDeleteTop = itemView.getTop() + (itemHeight - deleteIcnIntrinsicHeight) / 2;
-//                        int icnDeleteMargin = (itemHeight - deleteIcnIntrinsicHeight) / 2;
-//                        int icnDeleteLeft = itemView.getRight() - icnDeleteMargin - deleteIcnIntrinsicWidth;
-//                        int icnDeleteRight = itemView.getRight() - icnDeleteMargin;
-//                        int icnDeleteBottom = icnDeleteTop + deleteIcnIntrinsicHeight;
                         int iconRight = itemView.getRight() - iconMargin;
                         int iconLeft = iconRight - icnDelete.getIntrinsicWidth();
                         int iconTop = itemView.getTop() + iconMargin;
@@ -254,22 +223,6 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
             Toast.makeText(this, "Your grocery list is empty. Add recipes to your meal plan!", Toast.LENGTH_LONG).show();
         }
     }
-    // Method to mark an ingredient as purchased or unpurchased using updateGroceryIngredientStatus method defined in DatabaseHelper
-    @Override
-    public void updatePurchaseStatus(IngredientForGroceryList item, int position) {
-        if (currentLoggedInUserId != -1) {
-            int newStatus = item.getIsPurchased();
-            boolean success = DBhelper.updateGroceryIngredientStatus(item.getGroceryListId(), newStatus);
-            if (success) {
-                Toast.makeText(this, "Item '" + item.getItemName() + "' " + (newStatus == 1 ? "marked purchased" : "unmarked"), Toast.LENGTH_SHORT).show();
-                loadGroceryList();
-            } else {
-                Toast.makeText(this, "Failed to update item status.", Toast.LENGTH_SHORT).show();
-                item.setIsPurchased(newStatus == 1 ? 0 : 1);
-                groceryIngredientAdapter.notifyItemChanged(position);
-            }
-        }
-    }
     // Method to start a new activity to edit the ingredient when btnEditIngredient is clicked
     @Override
     public void editIngredient(IngredientForGroceryList item) {
@@ -303,6 +256,22 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
                 })
                 .show();
     }
+    // Method to mark an ingredient as purchased or unpurchased using updateGroceryIngredientStatus method defined in DatabaseHelper
+    @Override
+    public void updatePurchaseStatus(IngredientForGroceryList item, int position) {
+        if (currentLoggedInUserId != -1) {
+            int newStatus = item.getIsPurchased();
+            boolean success = DBhelper.updateGroceryIngredientStatus(item.getGroceryListId(), newStatus);
+            if (success) {
+                Toast.makeText(this, item.getItemName() + (newStatus == 1 ? "marked purchased" : "unmarked"), Toast.LENGTH_SHORT).show();
+                loadGroceryList();
+            } else {
+                Toast.makeText(this, "Failed to update item status.", Toast.LENGTH_SHORT).show();
+                item.setIsPurchased(newStatus == 1 ? 0 : 1);
+                groceryIngredientAdapter.notifyItemChanged(position);
+            }
+        }
+    }
     // SensorEventListener methods for shake detection
     @Override
     public void onSensorChanged(SensorEvent sensorEvent) {
@@ -325,18 +294,6 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
                 last_y = y;
                 last_z = z;
             }
-//            float x_accl = sensorEvent.values[0];
-//            float y_accl = sensorEvent.values[1];
-//            float z_accl = sensorEvent.values[3];
-//            if (x_accl>2 || x_accl<-2 || y_accl > 12 || y_accl < -12 || z_accl > 2 || z_accl<-2) {
-//                clearGroceryList();
-//            }
-//                float x = sensorEvent.values[0];
-//                float y = sensorEvent.values[1];
-//                if (Math.abs(x) > SHAKE_THRESHOLD_GRAVITY || Math.abs(y) > SHAKE_THRESHOLD_GRAVITY) {
-//                    clearGroceryList();
-//                }
-//            }
         }
     }
     @Override
@@ -401,20 +358,20 @@ public class GroceryListActivity extends AppCompatActivity implements GroceryIng
         builder.setView(inputPhoneNumber);
         // Button to send groceries to shop list
         builder.setPositiveButton("Send", (dialog, which) -> {
-            String phoneNumber = inputPhoneNumber.getText().toString().trim();
-            if (phoneNumber.isEmpty()) {
-                Toast.makeText(this, "Please enter phone number.", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            try {
-                SmsManager smsManager = SmsManager.getDefault();
-                ArrayList<String> parts = smsManager.divideMessage(smsBody.toString());
-                smsManager.sendMultipartTextMessage(phoneNumber, null, parts, null, null);
-                Toast.makeText(this, "Grocery list sent to " + phoneNumber, Toast.LENGTH_LONG).show();
-            } catch (Exception e) {
-                Toast.makeText(this, "Failed to send SMS. Please check permissions and number.", Toast.LENGTH_LONG).show();
-            }
-        });
+                    String phoneNumber = inputPhoneNumber.getText().toString().trim();
+                    if (phoneNumber.isEmpty()) {
+                        Toast.makeText(this, "Please enter phone number.", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    try {
+                        SmsManager smsManager = SmsManager.getDefault();
+                        ArrayList<String> parts = smsManager.divideMessage(smsBody.toString());
+                        smsManager.sendMultipartTextMessage(phoneNumber, null, parts, null, null);
+                        Toast.makeText(this, "Grocery list sent to " + phoneNumber, Toast.LENGTH_LONG).show();
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Failed to send SMS. Please check permissions and number.", Toast.LENGTH_LONG).show();
+                    }
+                });
         // Button to cancel sending groceries to shop alert dialog
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
         builder.show();

@@ -18,7 +18,7 @@
         android:textSize="18sp"
         android:textAlignment="center"
         android:textColor="@color/primarybrown"
-        android:text="Available Recipe"/>
+        android:text="Available Recipes"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recipeCardRecyclerView"

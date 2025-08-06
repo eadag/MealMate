@@ -86,27 +86,5 @@
             android:layout_marginBottom="10dp"
             android:textSize="16sp"/>
 
-<!--        <Button-->
-<!--            android:id="@+id/btnEditRecipe"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Edit Recipe"-->
-<!--            android:background="@android:color/holo_orange_dark"-->
-<!--            android:textColor="@color/primarybrown"-->
-<!--            android:layout_marginBottom="10dp"-->
-<!--            android:textSize="16sp"-->
-<!--            android:visibility="gone"/>-->
-
-<!--        <Button-->
-<!--            android:id="@+id/btnDeleteRecipe"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Delete Recipe"-->
-<!--            android:background="@android:color/holo_red_dark"-->
-<!--            android:textColor="@color/primaryblue"-->
-<!--            android:layout_marginBottom="10dp"-->
-<!--            android:textSize="16sp"-->
-<!--            android:visibility="gone"/>-->
-
     </LinearLayout>
 </ScrollView>
