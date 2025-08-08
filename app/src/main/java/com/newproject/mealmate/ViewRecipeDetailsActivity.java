@@ -105,17 +105,10 @@ public class ViewRecipeDetailsActivity extends AppCompatActivity {
         tvRecipeName.setText(recipeDetails.name);
         recipeInstructions.setText(recipeDetails.instructions);
         // Setting recipe image in image view
-        if (recipeDetails.imagePath.startsWith("android.resource://")) {
-            Glide.with(this)
-                    .load(Uri.parse(recipeDetails.imagePath))
-                    .placeholder(R.drawable.ic_launcher_background)
-                    .into(recipeImage);
-        } else {
-            Glide.with(this)
-                    .load(Uri.parse(recipeDetails.imagePath))
-                    .placeholder(R.drawable.ic_launcher_background)
-                    .into(recipeImage);
-        }
+        Glide.with(this)
+                .load(recipeDetails.imagePath)
+                .placeholder(R.drawable.ic_launcher_background)
+                .into(recipeImage);
 
         // Displaying ingredients and their quantities in list view
         List<String> recipeDetailsIngredientQuantityList = new ArrayList<>(); // Array list to hold ingredient and quantity from retrieved recipe details together
